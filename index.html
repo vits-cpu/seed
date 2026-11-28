@@ -87,7 +87,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid #d97736; outline-offse
 .photo-viewer { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; box-sizing:border-box; margin:0; padding:0; border:0; background:#090a0b; color:#e6edf3; overflow:hidden; }
 .photo-viewer::backdrop { background:#090a0b; }
 .photo-viewer[open] { display:flex; flex-direction:column; }
-.viewer-header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; gap:12px; }
+.viewer-header { display:flex; align-items:center; justify-content:flex-end; padding:12px 20px; gap:12px; }
 .viewer-brand { color:#d97736; font-family:Georgia,serif; letter-spacing:.2em; }
 .viewer-button { background:#181c20; color:#e6edf3; border:1px solid #665044; border-radius:50%; width:48px; height:48px; flex-shrink:0; font-size:26px; cursor:pointer; line-height:1; }
 .viewer-button:hover { background:#30363d; color:#d97736; }
@@ -218,7 +218,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid #d97736; outline-offse
 </footer>
 
 <dialog id="photo-viewer" class="photo-viewer" aria-label="Landscape photograph viewer">
-  <div class="viewer-header"><span class="viewer-brand">SEED</span><button type="button" class="viewer-button" id="viewer-close" aria-label="Close photograph viewer">×</button></div>
+  <div class="viewer-header"><button type="button" class="viewer-button" id="viewer-close" aria-label="Close photograph viewer">×</button></div>
   <div class="viewer-stage">
     <button type="button" class="viewer-button" id="viewer-prev" aria-label="Previous photograph">‹</button>
     <img id="viewer-image" alt="">
