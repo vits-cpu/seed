@@ -23,12 +23,33 @@
       color: #8b949e;
       margin-bottom: 40px;
     }
+
+    /* Book Cards with Covers */
     .card {
       background: #181c20;
       border: 1px solid #2d333b;
       border-radius: 8px;
       padding: 24px;
       margin-top: 20px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    @media (max-width: 600px) {
+      .card {
+        flex-direction: column;
+      }
+    }
+    .book-cover {
+      width: 130px;
+      min-width: 130px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border: 1px solid #2d333b;
+      display: block;
+    }
+    .book-details {
+      flex: 1;
     }
     .tag {
       display: inline-block;
@@ -40,7 +61,7 @@
       letter-spacing: 0.05em;
       padding: 3px 8px;
       border-radius: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .tag.new {
       background: rgba(74, 222, 128, 0.15);
@@ -48,10 +69,16 @@
     }
     h2 {
       font-family: Georgia, serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       margin-top: 0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: #fff;
+    }
+    .book-details p {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: #c9d1d9;
     }
     .btn {
       display: inline-block;
@@ -59,9 +86,9 @@
       color: #fff;
       font-weight: 600;
       text-decoration: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 6px;
-      margin-top: 14px;
+      font-size: 0.9rem;
     }
     .btn:hover {
       background: #ea8a4b;
@@ -144,26 +171,31 @@
   <h1>SEED</h1>
   <p class="intro">Writing, wildlife photography, and endurance tracking.</p>
 
-  <h3 class="section-title">Published &amp; Forthcoming Books</h3>
+  <h3 class="section-title">Published & Forthcoming Books</h3>
 
-  <!-- Book 1: Sailing Determined -->
+  <!-- Book 1: Learning to Fly a Bag of Laundry -->
   <div class="card">
-    <span class="tag">Upcoming Title</span>
-    <h2>Sailing Determined: A Journey of Prior Causes</h2>
-    <p>
-      In 1998, living out of a battered Kombi van in Cairns with ten thousand dollars under the seat and zero sailing experience, Vit spends eighty per cent of everything he owns on an impounded twenty-eight-foot yacht named Determined. A raw, funny Queensland coastal adventure weaving Nietzsche, Schopenhauer, Spinoza and modern neurobiology into wind, tide and circumstance.
-    </p>
-    <a href="https://www.amazon.com.au/dp/B0H8ZDLGCJ" class="btn" target="_blank" rel="noopener">Available on Amazon Kindle</a>
+    <img src="images/bag-of-laundry-cover.jpg" alt="Learning to Fly a Bag of Laundry Book Cover" class="book-cover">
+    <div class="book-details">
+      <span class="tag new">New Release</span>
+      <h2>Learning to Fly a Bag of Laundry</h2>
+      <p>
+        Loosely based on true events, a raw, humorous Australian adventure exploring paragliding, life on the road with an old Toyota Coaster bus and a faithful Staffy cross, and the unpredictable art of launching yourself into the sky under a folded bag of fabric.
+      </p>
+      <a href="https://www.amazon.com.au" class="btn" target="_blank" rel="noopener">Available on Amazon Kindle</a>
+    </div>
   </div>
 
-  <!-- Book 2: Learning to Fly a Bag of Laundry -->
+  <!-- Book 2: Sailing Determined -->
   <div class="card">
-    <span class="tag new">New Release</span>
-    <h2>Learning to Fly a Bag of Laundry</h2>
-    <p>
-      Loosely based on true events, a raw, humorous Australian adventure exploring paragliding, life on the road with an old Toyota Coaster bus and a faithful Staffy cross, and the unpredictable art of launching yourself into the sky under a folded bag of fabric.
-    </p>
-    <a href="https://www.amazon.com.au" class="btn" target="_blank" rel="noopener">Available on Amazon Kindle</a>
+    <div class="book-details">
+      <span class="tag">Upcoming Title</span>
+      <h2>Sailing Determined: A Journey of Prior Causes</h2>
+      <p>
+        In 1998, living out of a battered Kombi van in Cairns with ten thousand dollars under the seat and zero sailing experience, Vit spends eighty per cent of everything he owns on an impounded twenty-eight-foot yacht named Determined. A raw, funny Queensland coastal adventure weaving Nietzsche, Schopenhauer, Spinoza and modern neurobiology into wind, tide and circumstance.
+      </p>
+      <a href="https://www.amazon.com.au/dp/B0H8ZDLGCJ" class="btn" target="_blank" rel="noopener">Available on Amazon Kindle</a>
+    </div>
   </div>
 
   <!-- Wildlife Gallery -->
@@ -185,7 +217,7 @@
   </div>
 
   <!-- Endurance Tracking Table -->
-  <h3 class="section-title">Endurance &amp; Physiological Recovery</h3>
+  <h3 class="section-title">Endurance & Physiological Recovery</h3>
   <p class="section-desc">Longitudinal cardiovascular tracking targeting Zone 2 aerobic base conditioning (500m run / 30s walk interval protocol).</p>
   <table>
     <thead>
@@ -208,7 +240,7 @@
       <tr>
         <td>Half-Marathon Build</td>
         <td>50+ km / 400 min</td>
-        <td>Zone 2 / Recovery &lt;110 bpm</td>
+        <td>Zone 2 / Recovery <110 bpm</td>
         <td>48 – 51 bpm</td>
         <td>Optimal Readiness</td>
       </tr>
