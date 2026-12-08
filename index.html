@@ -127,6 +127,11 @@ a:focus-visible,summary:focus-visible { outline:2px solid #d97736; outline-offse
 .contact-links a:hover { text-decoration:underline; }
 .site-footer .contact-links { justify-content:center; margin:16px 0; }
 [hidden] { display:none !important; }
+
+/* SEED visitor counter */
+.seed-visits { margin:22px auto; text-align:center; }
+.seed-visits strong { display:block; color:#d97736; font:2rem Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+.seed-visits span { display:block; color:#8b949e; font-size:.8rem; }
 </style>
 <style id="seed-visibility-style">[hidden]{display:none!important}</style></head>
 <body>
@@ -220,6 +225,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid #d97736; outline-offse
   <p aria-hidden="true" style="color:#d97736">◆</p>
   <p>Writing · Philosophy · Photography · Endurance · Field Notes</p>
   <div class="contact-links" aria-label="Contact links"><a href="https://bsky.app/profile/proofofworkphotos.bsky.social" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 10.8C10.9 8.6 7.9 4.6 5.1 2.7 2.5 1 .5 1.3.5 4.5c0 .6.3 5 1 5.8 1 1.5 4 2 6 1.7-3.6.6-6.8 2-2.6 6.7 4.6 4.7 6.3-1 7.1-3.2.8 2.2 2.5 7.9 7.1 3.2 4.2-4.7 1-6.1-2.6-6.7 2 .3 5-.2 6-1.7.7-.8 1-5.2 1-5.8 0-3.2-2-3.5-4.6-1.8-2.8 1.9-5.8 5.9-6.9 8.1Z"></path></svg><span>Bluesky</span></a><a href="mailto:vits@proton.me"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 6 10 7 10-7"></path></svg><span>vits@proton.me</span></a></div>
+  <div class="seed-visits" aria-label="Recorded site visits"><strong id="seed-visit-count">—</strong><span>Total recorded visits</span></div>
   <p>© 2026 Vit Peyr</p>
   <p><a href="#top">↑ Back to top</a></p>
 </footer>
@@ -284,6 +290,22 @@ a:focus-visible,summary:focus-visible { outline:2px solid #d97736; outline-offse
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.5) show(current + (dx < 0 ? 1 : -1));
     touch = null;
   }, {passive:true});
+})();
+</script>
+
+<!-- GoatCounter: only record visits on the published SEED website, not Studio previews. -->
+<script>
+(() => {
+  if (location.protocol !== 'https:' || location.hostname !== 'vits-cpu.github.io' || !/^\/seed(?:\/|$)/.test(location.pathname) || window.self !== window.top) return;
+  const tracker = document.createElement('script');
+  tracker.setAttribute('data-goatcounter', 'https://seed-vit.goatcounter.com/count');
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(tracker);
+  fetch('https://seed-vit.goatcounter.com/counter/TOTAL.json', {credentials:'omit'})
+    .then(response => { if (!response.ok) throw new Error('Counter unavailable'); return response.json(); })
+    .then(data => { if (data.count !== undefined && data.count !== null) document.getElementById('seed-visit-count').textContent = String(data.count); })
+    .catch(() => {});
 })();
 </script>
 </body></html>
